@@ -278,7 +278,7 @@
           </button>
 
           <p class="scope-note">
-            Permisos solicitados: <code id="sc">openid email profile</code>
+            Permisos solicitados: <code id="sc">openid email profile offline_access</code>
           </p>
         </form>
       </section>
@@ -306,14 +306,25 @@
         var err = p.get("error");
         if (err) {
           var el = document.getElementById("err");
-          el.textContent = decodeURIComponent(err.replace(/\+/g, " "));
+          el.textContent = err;
           el.classList.add("show");
         }
 
-        // Form action is hardcoded — this page is hosted on www.caliape.com (GitHub Pages),
-        // a separate domain from the Supabase Edge Function.
-        document.getElementById("form").action =
-          "https://cjwyjqklzrufnbtnzxfa.supabase.co/functions/v1/mcp-caliape/oauth/authorize";
+        // This static page is shared by staging and production. Only the two known
+        // Caliape issuers are accepted, so a crafted link cannot exfiltrate credentials.
+        var allowedIssuers = [
+          "https://buvnxrzkospcrlwqaowz.supabase.co/functions/v1/mcp-caliape-standard",
+          "https://cjwyjqklzrufnbtnzxfa.supabase.co/functions/v1/mcp-caliape-standard",
+        ];
+        var issuer = p.get("issuer") || "";
+        if (allowedIssuers.indexOf(issuer) === -1) {
+          var issuerError = document.getElementById("err");
+          issuerError.textContent = "Origen OAuth no válido.";
+          issuerError.classList.add("show");
+          document.querySelector("button[type=submit]").disabled = true;
+          return;
+        }
+        document.getElementById("form").action = issuer + "/oauth/authorize";
       })();
     </script>
   </body>
