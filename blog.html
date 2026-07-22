@@ -5,37 +5,41 @@ description: Noticias, recursos y novedades sobre inteligencia artificial aplica
 permalink: /blog.html
 ---
 
-<section class="blog-header">
-  <div class="container">
-    <h1>Blog de Calíape</h1>
-    <p>
-      Noticias, recursos y novedades sobre inteligencia artificial aplicada a la
-      documentación clínica y la atención médica.
-    </p>
-  </div>
+<section class="page-hero container-narrow">
+  <p class="eyebrow">Blog</p>
+  <h1>Novedades de Calíape</h1>
+  <p class="lede" style="font-size:16px">Noticias, recursos y novedades sobre inteligencia artificial aplicada a la documentación clínica y la atención médica.</p>
 </section>
 
-<section class="blog-posts">
-  <div class="container">
-    {% if site.posts.size > 0 %}
-    <div class="posts-grid">
-      {% for post in site.posts %}
-      <article class="post-card">
-        <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-        <p class="post-meta">
-          <time datetime="{{ post.date | date_to_xmlschema }}">
-            {% include date-es.html date=post.date %}
-          </time>
-        </p>
-        <p class="post-excerpt">{{ post.excerpt }}</p>
-        <a href="{{ post.url | relative_url }}" class="read-more">Leer más →</a>
-      </article>
-      {% endfor %}
+<section class="container-narrow" style="padding-bottom:96px">
+  <article id="en-los-medios" class="post-item">
+    <p class="post-meta">9 de diciembre de 2025 · Equipo Calíape</p>
+    <h2 class="post-title">En los medios</h2>
+    <div class="content-body">
+      <p>Estamos contentos con la gran repercusión de nuestra iniciativa en los medios locales y nacionales, agradecemos a todos ellos y en particular a los periodistas que buscan promover la enorme cantidad de desarrollos que nuestro país tiene.</p>
+      <ul>
+        <li><a href="https://www.rionegro.com.ar/sociedad/el-concurso-del-ib50k-del-instituto-balseiro-deslumbro-una-vez-mas-con-talento-y-creatividad-en-bariloche-4315293/" target="_blank" rel="noopener">El concurso del IB50K del Instituto Balseiro deslumbró una vez más con talento y creatividad en Bariloche</a></li>
+        <li><a href="https://ib50k.ib.edu.ar/2025/09/30/ganaron-el-primer-premio-del-ib50k-por-un-proyecto-de-inteligencia-artificial-y-salud/" target="_blank" rel="noopener">Ganaron el primer premio del IB50K por un proyecto de Inteligencia Artificial y salud</a></li>
+        <li><a href="https://www.lanacion.com.ar/tecnologia/estudiantes-y-profesionales-argentinos-crearon-caliape-una-app-para-mejorar-la-relacion-entre-nid05122025/" target="_blank" rel="noopener">Estudiantes y profesionales argentinos crearon Calíape, una app para mejorar la relación entre médicos y pacientes</a></li>
+        <li><a href="https://www.instagram.com/reel/DPFQh_LDe5B/" target="_blank" rel="noopener">Talento joven que inspira</a></li>
+        <li><a href="https://www.conicet.gov.ar/cientificos-del-conicet-impulsan-proyectos-de-base-tecnologica-que-se-destacaron-en-el-concurso-ib50k-del-instituto-balseiro/" target="_blank" rel="noopener">Científicos del CONICET impulsan proyectos de base tecnológica que se destacaron en el concurso IB50K</a></li>
+        <li><a href="https://www.rionegro.com.ar/sociedad/caliape-la-aplicacion-que-mejora-la-interaccion-entre-el-medico-y-el-paciente-se-probara-en-bariloche/" target="_blank" rel="noopener">Calíape, la aplicación que mejora la interacción entre el médico y el paciente, se probará en Bariloche</a></li>
+        <li><a href="https://www.extradigital.es/nace-caliape-la-app-con-ia-para-automatizar-consultas-y-registros-medicos-en-tiempo-real-argentina/" target="_blank" rel="noopener">Nace Calíape, la app con IA para automatizar consultas y registros médicos en tiempo real</a></li>
+      </ul>
     </div>
-    {% else %}
-    <p class="no-posts">
-      Aún no hay publicaciones disponibles. ¡Vuelve pronto!
-    </p>
-    {% endif %}
-  </div>
+  </article>
+
+  <article id="bienvenidos-blog-caliape" class="post-item">
+    <p class="post-meta">1 de diciembre de 2025 · Equipo Calíape</p>
+    <h2 class="post-title">Bienvenidos al blog de Calíape</h2>
+    <div class="content-body">
+      <p>¡Hola y bienvenidos al blog oficial de Calíape! Calíape nace de la necesidad real de los profesionales de la salud: poder dedicar más tiempo a lo que realmente importa, sus pacientes.</p>
+      <h2>El desafío de la documentación médica</h2>
+      <p>La consulta médica es el encuentro fundamental entre el profesional y el paciente, pero la carga administrativa ha ido creciendo año tras año. En América Latina, y particularmente en Argentina, esta situación se agrava por la falta de sistemas integrados de historia clínica electrónica.</p>
+      <h2>Nuestra solución: IA que humaniza</h2>
+      <p>Calíape utiliza inteligencia artificial de última generación para transcribir automáticamente la conversación entre médico y paciente, generar historias clínicas estructuradas, crear resúmenes clínicos, traducir indicaciones médicas a lenguaje comprensible y enviarlas directamente al celular del paciente. Todo con seguridad médica por diseño: cifrado end-to-end y cumplimiento total de las normativas de protección de datos sensibles.</p>
+      <h2>Humanizando la atención médica</h2>
+      <p>Nuestra misión es clara: humanizar la atención médica eliminando las barreras administrativas que separan al médico del paciente. ¿Sos profesional de la salud? Nos encantaría escucharte. Mantenete conectado a este blog para las últimas actualizaciones.</p>
+    </div>
+  </article>
 </section>

@@ -5,47 +5,79 @@ description: Encuentra respuestas a las preguntas más frecuentes sobre Calíape
 permalink: /faq.html
 ---
 
-<section class="faq-header">
-    <div class="container">
-        <h1>Preguntas Frecuentes</h1>
-        <p>Encuentra respuestas a las preguntas más comunes sobre Calíape</p>
-    </div>
+<section class="page-hero container-mid">
+  <p class="eyebrow">FAQ</p>
+  <h1>Preguntas frecuentes</h1>
+  <p class="lede" style="font-size:16px">Respuestas a las dudas más comunes sobre Calíape.</p>
 </section>
 
-<section class="faq-content">
-    <div class="container">
-        <div class="faq-layout">
-            <!-- Menú lateral -->
-            <aside class="faq-sidebar">
-                <nav class="faq-nav">
-                    <h3>Contenido</h3>
-                    <ul>
-                        {% if site.faq %}
-                        {% assign sorted_faq = site.faq | sort: 'order' %}
-                        {% for item in sorted_faq %}
-                        <li><a href="#{{ item.slug }}">{{ item.title }}</a></li>
-                        {% endfor %}
-                        {% endif %}
-                    </ul>
-                </nav>
-            </aside>
-
-            <!-- Contenido principal -->
-            <div class="faq-main">
-                {% if site.faq %}
-                {% assign sorted_faq = site.faq | sort: 'order' %}
-                {% for item in sorted_faq %}
-                <article id="{{ item.slug }}" class="faq-item">
-                    <h2>{{ item.title }}</h2>
-                    <div class="faq-item-content">
-                        {{ item.content }}
-                    </div>
-                </article>
-                {% endfor %}
-                {% else %}
-                <p>No hay preguntas frecuentes disponibles en este momento.</p>
-                {% endif %}
-            </div>
-        </div>
+<section class="container-mid" style="padding-bottom:96px">
+  <article id="que-es-caliape" class="faq-item">
+    <h2>¿Qué es Calíape?</h2>
+    <div class="content-body">
+      <p>Calíape es una aplicación móvil de inteligencia artificial diseñada específicamente para profesionales de la salud. Automatiza la generación de historias clínicas durante la consulta médica, permitiendo que los médicos se enfoquen completamente en la atención del paciente.</p>
+      <h3>¿Cómo funciona?</h3>
+      <ul>
+        <li><strong>Grabación:</strong> durante la consulta, Calíape registra de forma segura la conversación entre el médico y el paciente.</li>
+        <li><strong>Transcripción:</strong> la IA transcribe automáticamente la conversación en tiempo real.</li>
+        <li><strong>Generación:</strong> el sistema genera una historia clínica estructurada siguiendo estándares profesionales.</li>
+        <li><strong>Resumen:</strong> crea resúmenes clínicos para el seguimiento profesional.</li>
+        <li><strong>Comunicación:</strong> traduce las indicaciones médicas a lenguaje amigable y las envía al paciente.</li>
+      </ul>
+      <h3>Seguridad y privacidad</h3>
+      <ul>
+        <li>Cifrado en tránsito y en reposo para proteger la información.</li>
+        <li>Cumplimiento total con normativas de protección de datos sensibles.</li>
+        <li>Almacenamiento seguro en la nube.</li>
+        <li>Control total del profesional sobre la información.</li>
+      </ul>
     </div>
+  </article>
+
+  <article id="prueba-beta" class="faq-item">
+    <h2>¿Cómo me uno a la prueba beta?</h2>
+    <div class="content-body">
+      <p>Para unirte a nuestra prueba beta, simplemente completá el formulario de registro en nuestra <a href="{{ '/' | relative_url }}#beta">página principal</a>.</p>
+      <h3>Requisitos para participar</h3>
+      <ul>
+        <li>Ser profesional de la salud con matrícula activa.</li>
+        <li>Tener disponibilidad para usar la aplicación en consultas reales.</li>
+        <li>Comprometerse a proporcionar feedback sobre la experiencia.</li>
+        <li>Contar con un smartphone iOS o Android.</li>
+      </ul>
+      <h3>¿Qué incluye la beta?</h3>
+      <ul>
+        <li>Todas las funcionalidades principales de Calíape.</li>
+        <li>Soporte directo del equipo de desarrollo.</li>
+        <li>Actualizaciones frecuentes con mejoras.</li>
+        <li>Participación en la comunidad de WhatsApp de early adopters.</li>
+      </ul>
+      <h3>¿Hay algún costo?</h3>
+      <p>La prueba beta es completamente gratuita. Queremos que pruebes Calíape sin ningún compromiso económico y nos ayudes a mejorar la aplicación con tu feedback.</p>
+    </div>
+  </article>
+
+  <article id="especialidades" class="faq-item">
+    <h2>¿Qué especialidades pueden usar Calíape?</h2>
+    <div class="content-body">
+      <p>Calíape está diseñada para ser útil en prácticamente cualquier especialidad médica que requiera documentación de consultas.</p>
+      <h3>Especialidades donde ya se usa</h3>
+      <ul>
+        <li><strong>Medicina General:</strong> consultas ambulatorias de atención primaria.</li>
+        <li><strong>Pediatría:</strong> seguimiento de pacientes pediátricos.</li>
+        <li><strong>Cardiología:</strong> consultas cardiológicas y seguimiento de patologías.</li>
+        <li><strong>Dermatología:</strong> registro de lesiones y tratamientos.</li>
+        <li><strong>Psiquiatría:</strong> documentación de sesiones terapéuticas.</li>
+        <li><strong>Traumatología:</strong> evaluación de lesiones y seguimiento.</li>
+      </ul>
+      <h3>Adaptación por especialidad</h3>
+      <ul>
+        <li>Terminología médica especializada.</li>
+        <li>Formatos de historia clínica según la práctica.</li>
+        <li>Plantillas personalizables.</li>
+        <li>Integración con sistemas existentes.</li>
+      </ul>
+      <p>¿Tu especialidad no está en la lista? Contactanos, estamos constantemente expandiendo las capacidades de Calíape para nuevas áreas de la medicina.</p>
+    </div>
+  </article>
 </section>

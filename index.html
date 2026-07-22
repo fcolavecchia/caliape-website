@@ -5,657 +5,576 @@ description: Calíape - Aplicación móvil de IA médica que automatiza la gener
 ---
 
 <section class="hero">
-    <div class="container hero-container">
-        <div class="hero-content">
-            <h1>Calíape humaniza la atención médica</h1>
-            <p class="hero-subtitle">Revolucionando la consulta médica con inteligencia artificial</p>
-            <p class="hero-description">
-                La primera aplicación móvil de IA médica que automatiza la generación de historias clínicas, 
-                permitiendo que los profesionales se enfoquen completamente en la atención del paciente.
-            </p>
-            <div class="cta-buttons">
-                <a href="#caracteristicas" class="btn btn-primary">Conocer más</a>
-                <a href="{{ '/blog.html' | relative_url }}" class="btn btn-secondary">Ver blog</a>
-            </div>
-        </div>
-        <div class="hero-image">
-            <img src="{{ '/assets/images/pacientes.png' | relative_url }}" alt="Aplicación Calíape">
-        </div>
+  <div class="container hero-grid">
+    <div>
+      <p class="hero-eyebrow">IA médica para la consulta</p>
+      <h1 class="hero-title">Calíape humaniza<br />la atención médica</h1>
+      <p class="hero-desc">
+        La aplicación móvil de IA médica que automatiza la generación de
+        historias clínicas, para que el profesional se enfoque por completo en
+        la atención del paciente.
+      </p>
+      <div class="hero-ctas">
+        <a href="#beta" class="btn btn-primary">Sumate a la beta</a>
+        <a href="#caracteristicas" class="btn btn-secondary">Cómo funciona</a>
+      </div>
     </div>
-</section>
-
-<section id="caracteristicas" class="features">
-    <div class="container">
-        <h2>Características principales</h2>
-        <div class="features-grid">
-            <div class="feature-card">
-                <h3>Transcripción automática</h3>
-                <p>Registra la conversación médico-paciente y genera documentación clínica estructurada automáticamente.</p>
+    <div class="phone-col">
+      <div class="phone-wrap">
+        <div class="phone-frame">
+          <div class="phone-track" id="phoneTrack">
+            <div class="phone-slide">
+              <img
+                src="{{ '/assets/images/nuevo-paciente.png' | relative_url }}"
+                alt="Pantalla de la aplicación Calíape mostrando la lista de pacientes"
+              />
             </div>
-            <div class="feature-card">
-                <h3>Historias clínicas inteligentes</h3>
-                <p>Genera resúmenes clínicos precisos para el seguimiento profesional del paciente.</p>
+            <div class="phone-slide">
+              <img
+                src="{{ '/assets/images/pacientes.png' | relative_url }}"
+                alt="Pantalla de la aplicación Calíape mostrando la lista de pacientes"
+              />
             </div>
-            <div class="feature-card">
-                <h3>Indicaciones para el paciente</h3>
-                <p>Traduce las indicaciones médicas a un lenguaje amigable y las envía directamente al paciente.</p>
+            <div class="phone-slide">
+              <img
+                src="{{ '/assets/images/grabando.png' | relative_url }}"
+                alt="Pantalla de la aplicación Calíape mostrando la lista de pacientes"
+              />
             </div>
-            <div class="feature-card">
-                <h3>Seguridad médica</h3>
-                <p>Cifrado en tránsito y en reposo para proteger datos médicos sensibles.</p>
+            <div class="phone-slide">
+              <img
+                src="{{ '/assets/images/consultas.png' | relative_url }}"
+                alt="Pantalla de la aplicación Calíape mostrando una consulta en curso"
+              />
             </div>
+            <div class="phone-slide">
+              <img
+                src="{{ '/assets/images/resumen.png' | relative_url }}"
+                alt="Pantalla de la aplicación Calíape mostrando un resumen clínico generado"
+              />
+            </div>
+          </div>
         </div>
+        <button
+          class="carousel-arrow prev"
+          aria-label="Anterior"
+          onclick="phoneCarouselPrev()"
+        >
+          <span class="chevron"></span>
+        </button>
+        <button
+          class="carousel-arrow next"
+          aria-label="Siguiente"
+          onclick="phoneCarouselNext()"
+        >
+          <span class="chevron"></span>
+        </button>
+      </div>
+      <div class="carousel-dots" id="phoneDots">
+        <button class="active" onclick="phoneCarouselGo(0)"></button>
+        <button onclick="phoneCarouselGo(1)"></button>
+        <button onclick="phoneCarouselGo(2)"></button>
+        <button onclick="phoneCarouselGo(3)"></button>
+        <button onclick="phoneCarouselGo(4)"></button>
+      </div>
     </div>
-</section>
-
-<!-- Sección de invitación a pruebas beta -->
-<section id="beta" class="beta-invite" >
-    <div class="container">
-        <h2 id="validacion">Participe de nuestra prueba de validación</h2>
-                <!-- Marca/anchor para enlazar directamente al inicio del form -->
-        <p>¿Profesional de la salud interesado en transformar tu consulta médica?</p>
-        <p>Únase a nuestra prueba exclusiva y experimente Calíape.</p>
-           
-        
-        <form id="betaForm" class="beta-form">
-            <h3 class="form-section-title">Datos requeridos</h3>
-            <input
-                type="email"
-                name="email"
-                class="field-full"
-                placeholder="Email del teléfono (Apple ID / Google)"
-                required
-                aria-label="Email del teléfono">
-                <!-- <p class="form-helper-text" id="emailHelpText">
-                Usá el email con el que tenés logueado tu teléfono.  
-                Es el que necesitamos para darte acceso a la app.
-                </p>                 -->            
-            <input 
-                type="text" 
-                name="nombre" 
-                placeholder="Nombre"
-                required
-                aria-label="Nombre">
-            <input 
-                type="text" 
-                name="apellido" 
-                placeholder="Apellido"
-                required
-                aria-label="Apellido">            
-            <input 
-                type="text" 
-                name="especialidad" 
-                placeholder="Especialidad médica"
-                required
-                aria-label="Especialidad médica">            
-            <div class="input-with-tooltip">
-                <input 
-                    type="text" 
-                    name="matricula" 
-                    placeholder="Matrícula profesional"
-                    required
-                    aria-label="Matrícula profesional">
-                <span class="tooltip-icon" tabindex="0">
-                    ?
-                    <span class="tooltip-text">Es el número de registro profesional otorgado por el colegio o consejo profesional de su jurisdicción.</span>
-                </span>
-            </div>                            
-            <div class="field-reading-order">                
-            <p class="form-helper-text">¿Qué celular usa? </p>
-            <select name="celu_so" aria-label="¿Qué celular usa?" required aria-required="true">
-                <option value="" disabled selected hidden>Seleccione una opción</option>
-                
-                <option value="Apple">Apple</option>
-                <option value="Android">Android</option>
-            </select>
-            </div>            
-            
-            <h3 class="form-section-title">Datos opcionales</h3>
-            <input 
-                type="text" 
-                name="hospital" 
-                placeholder="Institución donde trabaja habitualmente"
-                aria-label="Institución donde trabaja habitualmente">
-            <input 
-                type="text" 
-                name="lugar" 
-                placeholder="Ciudad, provincia, país"
-                aria-label="Ciudad, provincia, país">  
-            <div class="field-reading-order">                
-            <p class="form-helper-text">¿Cómo se enteró de Calíape?</p>
-                <select name="referido" aria-label="Cómo se enteró de Calíape?">
-                    <option value="" disabled selected hidden>Seleccione una opción</option>
-                    <option value="LinkedIn">LinkedIn</option>
-                    <option value="Otras redes sociales">Otras redes sociales</option>
-                    <option value="Noticias (web, diarios, streaming, radio, etc.)">Noticias (web, diarios, streaming, radio, etc.)</option>
-                    <option value="Congreso o evento médico">Congreso o evento médico</option>
-                    <option value="Referido por colega">Referido por colega</option>
-                    <!-- <option value="Artículo o blog">Artículo o blog</option> -->
-                    <option value="Otro">Otro</option>
-                </select>                
-            </div>
-            <div class="field-reading-order" id="fieldReferidoColega" style="display:none;">
-                <p class="form-helper-text">¿Quién lo refirió?</p>
-                <input
-                    type="text"
-                    name="referido_colega"
-                    placeholder="Nombre del colega"
-                    aria-label="Nombre del colega que te refirió">
-            </div>                              
-            <div class="field-reading-order">
-            <p class="form-helper-text">Comuníquese con Calíape en WhatsApp: </p>
-            <div class="input-with-tooltip">
-                <input 
-                type="tel" 
-                name="telefono" 
-                placeholder="Celular"
-                aria-label="Celular">                
-                <span class="tooltip-icon" tabindex="1">
-                    ?
-                    <span class="tooltip-text">Incluya el código de país y área. <br>Ejemplo: +54 9 11 1234-5678</span>
-                </span>
-            </div>
-            </div>            
-            <button type="submit" >Solicite acceso a la prueba de validación</button>
-            <p class="form-disclaimer">No vendemos tus datos ni los usamos para publicidad. Podemos usar proveedores técnicos necesarios para operar Calíape, según la Política de Privacidad.</p>
-        </form>
-        {% if jekyll.environment == "development" %}
-        <div id="betaTestPanel" style="display:none; margin-top: 1rem; text-align: center;">
-            <p class="form-disclaimer">Panel de pruebas (solo en local)</p>
-            <label style="display:inline-flex; align-items:center; gap:0.5rem; margin-bottom:0.75rem; color:#fff; font-size:0.8rem;">
-                <input type="checkbox" id="betaTestSendReal">
-                Enviar a Google Forms (real)
-            </label>
-            <div style="display:flex; flex-wrap:wrap; gap:0.5rem; justify-content:center;">
-                <button type="button" id="betaTestRequiredOnly" class="btn btn-secondary">Test: solo requeridos</button>
-                <button type="button" id="betaTestAllFields" class="btn btn-secondary">Test: todos los campos</button>
-                <button type="button" id="betaTestWhitespace" class="btn btn-secondary">Test: opcionales con espacios</button>
-                <button type="button" id="betaTestRunAll" class="btn btn-primary">Test: correr todos</button>
-            </div>
-        </div>
-        {% endif %}
-        <div id="formMessage" class="beta-form-message"></div>
-    </div>
+  </div>
 </section>
 
 <script>
-// Tooltip functionality for touch devices
-document.addEventListener('DOMContentLoaded', function() {
-    const tooltipIcons = document.querySelectorAll('.tooltip-icon');
-    
-    tooltipIcons.forEach(function(icon) {
-        icon.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            
-            // Close other tooltips
-            tooltipIcons.forEach(function(otherIcon) {
-                if (otherIcon !== icon) {
-                    otherIcon.classList.remove('active');
-                }
-            });
-            
-            // Toggle this tooltip
-            this.classList.toggle('active');
+  (function () {
+    var track = document.getElementById("phoneTrack");
+    var dots = document.querySelectorAll("#phoneDots button");
+    var slideCount = track.querySelectorAll(".phone-slide").length;
+    var index = 0;
+    function render() {
+      track.style.transform = "translateX(-" + index * 100 + "%)";
+      dots.forEach(function (d, i) {
+        d.classList.toggle("active", i === index);
+      });
+    }
+    window.phoneCarouselNext = function () {
+      index = (index + 1) % slideCount;
+      render();
+    };
+    window.phoneCarouselPrev = function () {
+      index = (index - 1 + slideCount) % slideCount;
+      render();
+    };
+    window.phoneCarouselGo = function (i) {
+      index = i;
+      render();
+    };
+  })();
+</script>
+
+<section id="caracteristicas" class="features-section">
+  <div class="container">
+    <div class="features-intro">
+      <h2>Qué hace Calíape durante la consulta</h2>
+      <p>
+        Cuatro capacidades que quitan la carga administrativa del médico sin
+        sacarle la vista de encima al paciente.
+      </p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-bars">
+          <span class="bar" style="height: 7px"></span
+          ><span class="bar" style="height: 15px"></span
+          ><span class="bar" style="height: 23px"></span
+          ><span class="bar" style="height: 11px"></span
+          ><span class="bar" style="height: 19px"></span
+          ><span class="bar" style="height: 9px"></span
+          ><span class="bar" style="height: 17px"></span>
+        </div>
+        <h3>Transcripción automática</h3>
+        <p>
+          Registra la conversación médico-paciente y genera documentación
+          clínica estructurada automáticamente.
+        </p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-bars">
+          <span class="bar" style="height: 9px"></span
+          ><span class="bar" style="height: 9px"></span
+          ><span class="bar" style="height: 21px"></span
+          ><span class="bar" style="height: 21px"></span
+          ><span class="bar" style="height: 15px"></span
+          ><span class="bar" style="height: 15px"></span
+          ><span class="bar" style="height: 25px"></span>
+        </div>
+        <h3>Historias clínicas inteligentes</h3>
+        <p>
+          Genera resúmenes clínicos precisos para el seguimiento profesional del
+          paciente.
+        </p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-bars">
+          <span class="bar" style="height: 10px"></span
+          ><span class="bar" style="height: 15px"></span
+          ><span class="bar" style="height: 19px"></span
+          ><span class="bar" style="height: 23px"></span
+          ><span class="bar" style="height: 19px"></span
+          ><span class="bar" style="height: 15px"></span
+          ><span class="bar" style="height: 10px"></span>
+        </div>
+        <h3>Indicaciones para el paciente</h3>
+        <p>
+          Traduce las indicaciones médicas a un lenguaje amigable y las envía
+          directamente al paciente.
+        </p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-bars">
+          <span class="bar" style="height: 17px"></span
+          ><span class="bar" style="height: 17px"></span
+          ><span class="bar" style="height: 17px"></span
+          ><span class="bar" style="height: 24px"></span
+          ><span class="bar" style="height: 17px"></span
+          ><span class="bar" style="height: 17px"></span
+          ><span class="bar" style="height: 17px"></span>
+        </div>
+        <h3>Seguridad médica</h3>
+        <p>
+          Cifrado en tránsito y en reposo para proteger datos médicos sensibles.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="plataforma" class="platform-section">
+  <div class="container platform-grid">
+    <div>
+      <p class="hero-eyebrow">Plataforma</p>
+      <h2>
+        Una plataforma abierta para integrarse con tu sistema de historia
+        clínica
+      </h2>
+      <p>
+        Además de la app, Calíape ofrece una plataforma de backend con una API
+        abierta en
+        <a
+          href="https://api.caliape.com"
+          target="_blank"
+          rel="noopener"
+          style="font-weight: 700"
+          >api.caliape.com</a
+        >, pensada para instituciones y proveedores de salud que ya operan un
+        sistema de historia clínica electrónica (HCE).
+      </p>
+      <p>
+        La integración sigue el estándar clínico <strong>FHIR</strong> sobre una
+        API <strong>OpenAPI</strong>, permitiendo que las historias clínicas
+        generadas por Calíape se envíen directamente al sistema de tu
+        institución.
+      </p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 22px">
+      <div class="diagram-box"><p>Tu HCE / sistema institucional</p></div>
+      <div class="diagram-connector"></div>
+      <div class="diagram-box primary">
+        <p>Plataforma Calíape</p>
+        <p>api.caliape.com · FHIR · OpenAPI</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="beta" class="beta-section">
+  <div class="container-narrow">
+    <h2 id="validacion">Participá de nuestra prueba de validación</h2>
+    <p>
+      ¿Profesional de la salud interesado en transformar tu consulta médica?
+      Sumate a nuestra prueba exclusiva y experimentá Calíape.
+    </p>
+
+    <form id="betaForm" class="beta-form">
+      <h3>Datos requeridos</h3>
+      <input
+        type="email"
+        name="email"
+        class="field-full"
+        placeholder="Email del teléfono (Apple ID / Google)"
+        required
+        aria-label="Email del teléfono"
+      />
+      <input
+        type="text"
+        name="nombre"
+        placeholder="Nombre"
+        required
+        aria-label="Nombre"
+      />
+      <input
+        type="text"
+        name="apellido"
+        placeholder="Apellido"
+        required
+        aria-label="Apellido"
+      />
+      <input
+        type="text"
+        name="especialidad"
+        placeholder="Especialidad médica"
+        required
+        aria-label="Especialidad médica"
+      />
+      <div
+        class="input-with-tooltip field-full"
+        style="display: flex; align-items: center; gap: 0.5rem"
+      >
+        <input
+          type="text"
+          name="matricula"
+          placeholder="Matrícula profesional"
+          required
+          aria-label="Matrícula profesional"
+          style="flex: 1"
+        />
+        <span class="tooltip-icon" tabindex="0"
+          >?
+          <span class="tooltip-text"
+            >Es el número de registro profesional otorgado por el colegio o
+            consejo profesional de su jurisdicción.</span
+          >
+        </span>
+      </div>
+      <div class="field-inline">
+        <p>¿Qué celular usa?</p>
+        <select
+          name="celu_so"
+          aria-label="¿Qué celular usa?"
+          required
+          aria-required="true"
+        >
+          <option value="" disabled selected hidden>
+            Seleccioná una opción
+          </option>
+          <option value="Apple">Apple</option>
+          <option value="Android">Android</option>
+        </select>
+      </div>
+
+      <h3>Datos opcionales</h3>
+      <input
+        type="text"
+        name="hospital"
+        class="field-full"
+        placeholder="Institución donde trabaja habitualmente"
+        aria-label="Institución donde trabaja habitualmente"
+      />
+      <input
+        type="text"
+        name="lugar"
+        class="field-full"
+        placeholder="Ciudad, provincia, país"
+        aria-label="Ciudad, provincia, país"
+      />
+      <div class="field-inline">
+        <p>¿Cómo se enteró de Calíape?</p>
+        <select name="referido" aria-label="¿Cómo se enteró de Calíape?">
+          <option value="" disabled selected hidden>
+            Seleccioná una opción
+          </option>
+          <option value="LinkedIn">LinkedIn</option>
+          <option value="Otras redes sociales">Otras redes sociales</option>
+          <option value="Noticias (web, diarios, streaming, radio, etc.)">
+            Noticias (web, diarios, streaming, radio, etc.)
+          </option>
+          <option value="Congreso o evento médico">
+            Congreso o evento médico
+          </option>
+          <option value="Referido por colega">Referido por colega</option>
+          <option value="Otro">Otro</option>
+        </select>
+      </div>
+      <div class="field-inline" id="fieldReferidoColega" style="display: none">
+        <p>¿Quién lo refirió?</p>
+        <input
+          type="text"
+          name="referido_colega"
+          placeholder="Nombre del colega"
+          aria-label="Nombre del colega que te refirió"
+        />
+      </div>
+      <div
+        class="input-with-tooltip field-full"
+        style="display: flex; align-items: center; gap: 0.5rem"
+      >
+        <input
+          type="tel"
+          name="telefono"
+          placeholder="Celular de WhatsApp (con código de país, ej. +54 9 11 1234-5678)"
+          aria-label="Celular"
+          style="flex: 1"
+        />
+      </div>
+
+      <button type="submit">Solicitá acceso a la prueba de validación</button>
+      <p class="form-disclaimer">
+        No vendemos tus datos ni los usamos para publicidad. Podemos usar
+        proveedores técnicos necesarios para operar Calíape, según la Política
+        de Privacidad.
+      </p>
+    </form>
+    <div id="formMessage"></div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var tooltipIcons = document.querySelectorAll(".tooltip-icon");
+    tooltipIcons.forEach(function (icon) {
+      icon.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        tooltipIcons.forEach(function (other) {
+          if (other !== icon) other.classList.remove("active");
         });
+        this.classList.toggle("active");
+      });
     });
-    
-    // Close tooltip when clicking outside
-    document.addEventListener('click', function() {
-        tooltipIcons.forEach(function(icon) {
-            icon.classList.remove('active');
-        });
+    document.addEventListener("click", function () {
+      tooltipIcons.forEach(function (icon) {
+        icon.classList.remove("active");
+      });
     });
-});
+  });
 
-const betaForm = document.getElementById('betaForm');
-const isLocalhost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
-{% if jekyll.environment == "development" %}
-const testMode = isLocalhost && window.BETA_FORM_TEST_MODE !== false;
-{% else %}
-const testMode = false;
-{% endif %}
+  const betaForm = document.getElementById("betaForm");
+  const selectReferido = betaForm
+    ? betaForm.querySelector('select[name="referido"]')
+    : null;
+  const inputColega = betaForm
+    ? betaForm.querySelector('input[name="referido_colega"]')
+    : null;
+  const selectCeluSo = betaForm
+    ? betaForm.querySelector('select[name="celu_so"]')
+    : null;
 
-const selectReferido = betaForm?.querySelector('select[name="referido"]');
-const inputColega = betaForm?.querySelector('input[name="referido_colega"]');
-const selectCeluSo = betaForm?.querySelector('select[name="celu_so"]') || null;
-
-
-function toggleColegaField() {
+  function toggleColegaField() {
     if (!selectReferido || !inputColega) return;
-    const v = (selectReferido.value || '').trim();
-    const show = v === 'Referido por colega';
-    const fieldDiv = document.getElementById('fieldReferidoColega');
-    if (fieldDiv) fieldDiv.style.display = show ? 'grid' : 'none';
-    inputColega.required = false; // opcional
-    if (!show) inputColega.value = '';
-}
+    const v = (selectReferido.value || "").trim();
+    const show = v === "Referido por colega";
+    const fieldDiv = document.getElementById("fieldReferidoColega");
+    if (fieldDiv) fieldDiv.style.display = show ? "grid" : "none";
+    inputColega.required = false;
+    if (!show) inputColega.value = "";
+  }
+  if (selectReferido && inputColega) {
+    selectReferido.addEventListener("change", toggleColegaField);
+    toggleColegaField();
+  }
 
-if (selectReferido && inputColega) {
-  selectReferido.addEventListener('change', toggleColegaField);
-  toggleColegaField();
-}
+  if (betaForm) {
+    betaForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const messageDiv = document.getElementById("formMessage");
 
-
-if (betaForm) {
-    betaForm.addEventListener('submit', async function(e) {
-    e.preventDefault();
-
-    if (!betaForm.checkValidity()) {
-        const messageDiv = document.getElementById('formMessage');
+      if (!betaForm.checkValidity()) {
         if (messageDiv) {
-            messageDiv.textContent = 'Revisá los campos obligatorios antes de enviar.';
-            messageDiv.className = 'beta-form-message error';
+          messageDiv.textContent =
+            "Revisá los campos obligatorios antes de enviar.";
+          messageDiv.className = "beta-form-message error";
         }
         betaForm.reportValidity();
         return;
-    }
-    
-    const formData = new FormData(this);
-    const nombre = formData.get('nombre');
-    const apellido = formData.get('apellido');
-    const email = formData.get('email');
-    const especialidad = formData.get('especialidad');
-    const matricula = formData.get('matricula') || '';
-    const telefono = formData.get('telefono') || '';
-    const hospital = formData.get('hospital') || '';
-    const lugar = formData.get('lugar') || '';
-    // const referido = formData.get('referido') || '';
+      }
 
-    const referido = betaForm.querySelector('select[name="referido"]')?.value || '';
-    const referido_colega = (formData.get('referido_colega') || '').toString().trim();
+      const formData = new FormData(this);
+      const norm = (v) => (v ?? "").toString().trim();
+      const payload = {
+        nombre: norm(formData.get("nombre")),
+        apellido: norm(formData.get("apellido")),
+        email: norm(formData.get("email")),
+        especialidad: norm(formData.get("especialidad")),
+        hospital: norm(formData.get("hospital")),
+        lugar: norm(formData.get("lugar")),
+        referido: norm(selectReferido ? selectReferido.value : ""),
+        telefono: norm(formData.get("telefono")),
+        matricula: norm(formData.get("matricula")),
+        referido_colega: norm(formData.get("referido_colega")),
+        celu_so: norm(selectCeluSo ? selectCeluSo.value : ""),
+      };
 
+      const edgeURL =
+        "https://cjwyjqklzrufnbtnzxfa.supabase.co/functions/v1/forward-to-google-form";
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-    // URL del Google Form con tu Form ID
-    const googleFormURL = 'https://docs.google.com/forms/d/e/1FAIpQLSckceahCPzytS7G-rBsJo3TEN2jTFmSAFl-dDLOEqR-E4_8gQ/formResponse';
-    
-
-    // Entry IDs de tu Google Form
-    const formBody = new URLSearchParams({
-        'entry.1239758288': nombre,
-        'entry.1589314304': apellido,
-        'entry.213742462': email,
-        'entry.678704696': especialidad,
-        'entry.2118862770': matricula,        
-        'entry.1505268358': referido,
-        'entry.533519866': selectCeluSo ? selectCeluSo.value : ''
-    });
-
-    const addIfValue = (entryId, value) => {
-        if (typeof value === 'string' && value.trim().length > 0) {
-            formBody.append(entryId, value.trim());
-        }else{}
-
-    };
-
-    addIfValue('entry.1901642424', lugar);
-    addIfValue('entry.1737286529', hospital);
-    addIfValue('entry.980961395', telefono);
-    addIfValue('entry.1002181386', referido_colega);
-    
-    const messageDiv = document.getElementById('formMessage');
-    
-    {% if jekyll.environment == "development" %}
-    if (testMode && !window.BETA_FORM_TEST_SEND) {
-        console.log('TEST MODE - Payload:', Object.fromEntries(formBody.entries()));
-        messageDiv.textContent = 'TEST MODE: solicitud simulada. Payload en consola.';
-        messageDiv.className = 'beta-form-message success';
-        betaForm.reset();
-        return;
-    }
-    {% endif %}
-
-
-
-    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-    async function fetchJsonWithTimeout(url, options, timeoutMs = 8000) {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), timeoutMs);
-
-    try {
-        const resp = await fetch(url, { ...options, signal: controller.signal });
-
-        // Intentar parsear JSON pero sin romper si no hay body/JSON
-        let data = {};
-        const ct = resp.headers.get('content-type') || '';
-        if (ct.includes('application/json')) {
-        data = await resp.json().catch(() => ({}));
-        } else {
-        // a veces viene vacío o text/html: guardamos texto para debug
-        const text = await resp.text().catch(() => '');
-        data = text ? { raw: text } : {};
-        }
-
-        return { resp, data };
-    } finally {
-        clearTimeout(timeout);
-    }
-    }
-
-    async function postLeadWithRetry(edgeURL, payload, attempts = 3) {
-    let lastErr;
-
-    for (let i = 0; i < attempts; i++) {
-        const attemptNo = i + 1;
-
+      async function fetchJsonWithTimeout(url, options, timeoutMs) {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), timeoutMs || 8000);
         try {
-        const { resp, data } = await fetchJsonWithTimeout(
-            edgeURL,
-            {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-            },
-            8000
-        );
-
-        if (resp.ok && data && data.ok) return { resp, data };
-
-        // Determinar si vale reintentar
-        const status = resp.status;
-        const transient = status === 429 || status >= 500;
-
-        // Log útil (antes del throw)
-        console.error('Edge error details:', {
-        status: resp.status,
-        data
-        });
-
-        if (!transient) {
-            // 4xx: error “definitivo” (payload/validación)
-            throw new Error(data?.error || `Error ${status}`);
+          const resp = await fetch(url, {
+            ...options,
+            signal: controller.signal,
+          });
+          let data = {};
+          const ct = resp.headers.get("content-type") || "";
+          if (ct.includes("application/json"))
+            data = await resp.json().catch(() => ({}));
+          else {
+            const text = await resp.text().catch(() => "");
+            data = text ? { raw: text } : {};
+          }
+          return { resp, data };
+        } finally {
+          clearTimeout(timeout);
         }
+      }
 
-        // Transitorio: reintentar
-        throw new Error(`Transitorio ${status}`);
-        } catch (e) {
-        lastErr = e;
-
-        // Si es el último intento, cortar
-        if (i === attempts - 1) break;
-
-        // Backoff + mensaje
-        const backoff = [300, 900, 2000][i] ?? 2500;        
-        messageDiv.textContent = `Problema de conexión (${e?.message || e}). Reintentando… (${attemptNo}/${attempts})`;
-        messageDiv.className = 'beta-form-message';
-
-        await sleep(backoff);
+      async function postLeadWithRetry(url, body, attempts) {
+        let lastErr;
+        for (let i = 0; i < attempts; i++) {
+          try {
+            const { resp, data } = await fetchJsonWithTimeout(
+              url,
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body),
+              },
+              8000,
+            );
+            if (resp.ok && data && data.ok) return { resp, data };
+            const status = resp.status;
+            const transient = status === 429 || status >= 500;
+            if (!transient)
+              throw new Error((data && data.error) || "Error " + status);
+            throw new Error("Transitorio " + status);
+          } catch (e) {
+            lastErr = e;
+            if (i === attempts - 1) break;
+            const backoff = [300, 900, 2000][i] || 2500;
+            if (messageDiv) {
+              messageDiv.textContent =
+                "Problema de conexión (" +
+                ((e && e.message) || e) +
+                "). Reintentando…";
+              messageDiv.className = "beta-form-message";
+            }
+            await sleep(backoff);
+          }
         }
-    }
+        throw lastErr;
+      }
 
-    throw lastErr;
-    }
+      const submitBtn = betaForm.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      if (messageDiv) {
+        messageDiv.textContent = "Enviando solicitud…";
+        messageDiv.className = "beta-form-message";
+      }
 
-
-
-    const edgeURL = "https://cjwyjqklzrufnbtnzxfa.supabase.co/functions/v1/forward-to-google-form";
-
-// https://docs.google.com/forms/d/e/1FAIpQLSckceahCPzytS7G-rBsJo3TEN2jTFmSAFl-dDLOEqR-E4_8gQ/viewform?usp=pp_url
-// entry.213742462=email
-// entry.1239758288=nombre
-// entry.1589314304=apellido
-// entry.678704696=especialidad
-// entry.1737286529=hospital
-// entry.1901642424=lugar
-// entry.533519866=celu_so 
-// entry.1505268358=Otro
-// entry.1002181386=referido_colega
-// entry.2118862770=matricula
-// entry.980961395=telefono
-
-// https://docs.google.com/forms/d/e/1FAIpQLSckceahCPzytS7G-rBsJo3TEN2jTFmSAFl-dDLOEqR-E4_8gQ/viewform?usp=pp_url
-// entry.213742462=email
-// entry.1239758288=nombre
-// entry.1589314304=apellido
-// entry.678704696=especialidad
-// entry.2118862770=matricula
-// entry.533519866=Android
-// entry.1505268358=Referido+por+colega
-// entry.1002181386=referido
-// entry.1737286529=hospital
-// entry.1901642424=lugar
-// entry.980961395=telefono
-
-
-
-    const norm = (v) => (v ?? '').toString().trim();
-
-    const payload = {
-    nombre: norm(nombre),
-    apellido: norm(apellido),
-    email: norm(email),
-    especialidad: norm(especialidad),
-    hospital: norm(hospital),
-    lugar: norm(lugar),
-    referido: norm(referido),
-    telefono: norm(telefono),
-    matricula: norm(matricula),
-    referido_colega: norm(referido_colega),
-    celu_so: norm(selectCeluSo ? selectCeluSo.value : '')
-    };
-
-    
-
-    // --- UI: bloquear submit mientras envía ---
-    const submitBtn = betaForm.querySelector('button[type="submit"]');
-    if (submitBtn) submitBtn.disabled = true;
-
-    messageDiv.textContent = 'Enviando solicitud…';
-    messageDiv.className = 'beta-form-message';
-
-    try {
+      try {
         const { data } = await postLeadWithRetry(edgeURL, payload, 3);
-
-        messageDiv.textContent = '¡Gracias! Tu solicitud fue enviada. Te contactaremos pronto.';
-        messageDiv.className = 'beta-form-message success';
-        console.log('Solicitud enviada con éxito:', data);
-
+        if (messageDiv) {
+          messageDiv.textContent =
+            "¡Gracias! Tu solicitud fue enviada. Te contactaremos pronto.";
+          messageDiv.className = "beta-form-message success";
+        }
         betaForm.reset();
-    } catch (err) {
-        console.error('Submit failed:', err);
-
-        // Mensaje más humano: si fue abort/timeout, decilo
+        toggleColegaField();
+      } catch (err) {
         const msg =
-            (err && String(err).toLowerCase().includes('abort'))
-            ? 'La conexión tardó demasiado. Probá de nuevo.'
-            : 'No pudimos enviar la solicitud. Probá de nuevo.';
-
-        messageDiv.textContent = msg;
-        messageDiv.className = 'beta-form-message error';
-    } finally {
-    // Volver a habilitar (tu lógica de checkValidity lo va a ajustar igual)
+          err && String(err).toLowerCase().includes("abort")
+            ? "La conexión tardó demasiado. Probá de nuevo."
+            : "No pudimos enviar la solicitud. Probá de nuevo.";
+        if (messageDiv) {
+          messageDiv.textContent = msg;
+          messageDiv.className = "beta-form-message error";
+        }
+      } finally {
         if (submitBtn) submitBtn.disabled = false;
-    }
-
-
-    // try {
-    // const resp = await fetch(edgeURL, {
-    //     method: "POST",
-    //     headers: { "Content-Type": "application/json" },
-    //     body: JSON.stringify(payload),
-    // });
-
-    // const data = await resp.json();
-
-    // if (!resp.ok || !data.ok) {
-    //     throw new Error("Falló el envío a Google Forms");
-    //     console.error("Error response:", resp, "Data:", data);
-    // }
-
-    // messageDiv.textContent = "¡Gracias! Tu solicitud fue enviada.";
-    // messageDiv.className = "beta-form-message success";
-    // console.log("Solicitud enviada con éxito:", data);
-    // betaForm.reset();
-    // } catch (err) {
-    // console.error(err);
-    // messageDiv.textContent =
-    //     "No pudimos enviar la solicitud. Probá de nuevo.";
-    // messageDiv.className = "beta-form-message error";
-    // }
-
-
-
-
-
+      }
     });
-}
+  }
 
-const updateSubmitState = () => {
+  const updateSubmitState = () => {
     if (!betaForm) return;
     const submitBtn = betaForm.querySelector('button[type="submit"]');
     if (!submitBtn) return;
-    const isValid = betaForm.checkValidity();
-    submitBtn.disabled = !isValid;
-    submitBtn.classList.toggle('is-disabled', !isValid);
-};
-
-if (betaForm) {
+    submitBtn.disabled = !betaForm.checkValidity();
+  };
+  if (betaForm) {
     updateSubmitState();
-    betaForm.addEventListener('input', updateSubmitState);
-    betaForm.addEventListener('change', updateSubmitState);
-}
-
-{% if jekyll.environment == "development" %}
-const setFieldValue = (name, value) => {
-    if (!betaForm) return;
-    const field = betaForm.querySelector(`[name="${name}"]`);
-    if (field) {
-        field.value = value;
-        field.dispatchEvent(new Event('input', { bubbles: true }));
-        field.dispatchEvent(new Event('change', { bubbles: true }));
-    }
-};
-
-const baseRequired = {
-    nombre: 'TestNombre',
-    apellido: 'TestApellido',
-    email: 'test@example.com',
-    especialidad: 'Kinesiología',
-    celu_so: 'Apple',
-    matricula: 'MP-00000',
-    referido_colega: ''
-};
-
-const testCases = {
-    requiredOnly: {
-        ...baseRequired,
-        telefono: ''
-    },
-    allFields: {
-        ...baseRequired,
-        hospital: 'Hospital Central',
-        lugar: 'CABA, Argentina',
-        referido: 'LinkedIn',
-        telefono: '+54 9 11 1234-5678',
-        matricula: 'MP-12345',
-        referido_colega: 'Dr. Test Referente',
-        celu_so: 'Android'
-    },
-    whitespaceOptional: {
-        ...baseRequired,
-        telefono: '   ',
-        referido_colega: '   '
-    },
-    referidoPorColega: {
-        ...baseRequired,
-        referido: 'Referido por colega',
-        referido_colega: 'Dra. Test Colega',
-        telefono: ''
-    },
-    appleUser: {
-        ...baseRequired,
-        celu_so: 'Apple',
-        telefono: '+54 9 11 2222-3333',
-        matricula: 'MP-99999'
-    },
-    androidUser: {
-        ...baseRequired,
-        celu_so: 'Android',
-        telefono: '+54 9 11 4444-5555',
-        matricula: 'MP-88888'
-    }
-};
-
-window.runBetaTestCase = (caseName) => {
-    const testData = testCases[caseName];
-    if (!betaForm || !testData) return;
-    Object.keys(testData).forEach((key) => setFieldValue(key, testData[key]));
-    betaForm.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-};
-
-window.runBetaTestSuite = async () => {
-    const caseNames = Object.keys(testCases);
-    for (const name of caseNames) {
-        window.runBetaTestCase(name);
-        await new Promise((resolve) => setTimeout(resolve, 400));
-    }
-};
-
-if (isLocalhost) {
-    const panel = document.getElementById('betaTestPanel');
-    if (panel) panel.style.display = 'block';
-    const sendRealToggle = document.getElementById('betaTestSendReal');
-    if (sendRealToggle) {
-        sendRealToggle.addEventListener('change', (e) => {
-            window.BETA_FORM_TEST_SEND = e.target.checked;
-        });
-    }
-    const requiredBtn = document.getElementById('betaTestRequiredOnly');
-    const allBtn = document.getElementById('betaTestAllFields');
-    const whitespaceBtn = document.getElementById('betaTestWhitespace');
-    const runAllBtn = document.getElementById('betaTestRunAll');
-
-    // Botones adicionales para nuevos tests
-    let extraTestPanel = document.getElementById('betaTestExtraPanel');
-    if (!extraTestPanel) {
-        extraTestPanel = document.createElement('div');
-        extraTestPanel.id = 'betaTestExtraPanel';
-        extraTestPanel.style.marginTop = '0.5rem';
-        extraTestPanel.style.display = 'flex';
-        extraTestPanel.style.flexWrap = 'wrap';
-        extraTestPanel.style.gap = '0.5rem';
-        extraTestPanel.style.justifyContent = 'center';
-        panel.appendChild(extraTestPanel);
-    }
-    const addTestBtn = (id, label, caseName) => {
-        let btn = document.getElementById(id);
-        if (!btn) {
-            btn = document.createElement('button');
-            btn.type = 'button';
-            btn.id = id;
-            btn.className = 'btn btn-secondary';
-            btn.textContent = label;
-            btn.addEventListener('click', () => window.runBetaTestCase(caseName));
-            extraTestPanel.appendChild(btn);
-        }
-    };
-    addTestBtn('betaTestReferidoColega', 'Test: referido por colega', 'referidoPorColega');
-    addTestBtn('betaTestApple', 'Test: usuario Apple', 'appleUser');
-    addTestBtn('betaTestAndroid', 'Test: usuario Android', 'androidUser');
-
-    if (requiredBtn) requiredBtn.addEventListener('click', () => window.runBetaTestCase('requiredOnly'));
-    if (allBtn) allBtn.addEventListener('click', () => window.runBetaTestCase('allFields'));
-    if (whitespaceBtn) whitespaceBtn.addEventListener('click', () => window.runBetaTestCase('whitespaceOptional'));
-    if (runAllBtn) runAllBtn.addEventListener('click', () => window.runBetaTestSuite());
-}
-{% endif %}
+    betaForm.addEventListener("input", updateSubmitState);
+    betaForm.addEventListener("change", updateSubmitState);
+  }
 </script>
 
-
-<section class="cta-section">
-    <div class="container">
-        <h2>Humanizando la atención médica</h2>
-        <p>Elimina la carga administrativa y fortalece la relación médico-paciente</p>
-        <a href="{{ '/acerca.html' | relative_url }}" class="btn btn-primary">Más información</a>
+<section class="download-section">
+  <div class="container">
+    <h2>Llevá Calíape en tu bolsillo</h2>
+    <p>Descargá la beta y empezá a probarla en tu próxima consulta.</p>
+    <div class="download-buttons">
+      <a
+        href="https://testflight.apple.com/join/KCVPc2xY"
+        target="_blank"
+        rel="noopener"
+        class="download-btn"
+      >
+        <span class="badge">iOS</span>
+        <span class="btn-lines"
+          ><span class="small">Probá la beta en</span
+          ><span class="big">TestFlight</span></span
+        >
+      </a>
+      <a
+        href="https://play.google.com/store/apps/details?id=com.caliape.app"
+        target="_blank"
+        rel="noopener"
+        class="download-btn"
+      >
+        <span class="badge round"><span class="play-triangle"></span></span>
+        <span class="btn-lines"
+          ><span class="small">Disponible en</span
+          ><span class="big">Google Play</span></span
+        >
+      </a>
     </div>
-</section>
-
-<section class="company-note">
-    <div class="container">
-        <p>
-            Calíape es un producto desarrollado y operado por <strong>Caliape SAS</strong>,
-            empresa argentina de base tecnológica especializada en inteligencia artificial aplicada a la salud.
-        </p>
-    </div>
+  </div>
 </section>
