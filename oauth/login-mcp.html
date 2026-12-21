@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Autorizar acceso · Calíape</title>
+    <style>
+      :root {
+        --bg: #f4f8f6;
+        --panel: #ffffff;
+        --border: #d9e5de;
+        --text: #123628;
+        --muted: #5d7a6d;
+        --primary: #1f3d28;
+        --primary-strong: #17301f;
+        --accent: #20c997;
+        --accent-soft: #e8f8f3;
+        --danger: #d92d20;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Nunito Sans", "Segoe UI", sans-serif;
+        background: radial-gradient(
+          circle at top right,
+          #f8fffb 0,
+          var(--bg) 42%
+        );
+        color: var(--text);
+      }
+      /* ── login-main ── */
+      .login-main {
+        min-height: 100vh;
+        margin-top: 0;
+        padding: 32px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      /* ── login-shell ── */
+      .login-shell {
+        width: min(980px, 100%);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 18px 40px rgba(16, 41, 30, 0.08);
+      }
+      /* ── aside ── */
+      .login-aside {
+        padding: 38px 34px;
+        background: linear-gradient(145deg, #17301f, #1f3d28 45%, #20c997 140%);
+        color: #ffffff;
+      }
+      .login-logo {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        background: #fff;
+        padding: 6px;
+      }
+      .login-kicker {
+        margin: 16px 0 6px;
+        opacity: 0.9;
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .login-aside h1 {
+        margin: 0 0 10px;
+        font-size: 32px;
+        line-height: 1.12;
+      }
+      .login-copy {
+        margin: 0;
+        max-width: 36ch;
+        opacity: 0.92;
+      }
+      /* ── connector badge (inside aside, below copy) ── */
+      .connector-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 28px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 999px;
+        padding: 7px 14px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: 0.02em;
+      }
+      .connector-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #20c997;
+        flex-shrink: 0;
+        box-shadow: 0 0 0 2px rgba(32, 201, 151, 0.35);
+      }
+      /* ── form card ── */
+      .login-card {
+        padding: 32px 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .login-card h2 {
+        margin: 2px 0 6px;
+        font-size: 22px;
+      }
+      .login-card label {
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 700;
+      }
+      .login-card input {
+        width: 100%;
+        height: 42px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0 11px;
+        outline: none;
+        font-size: 14px;
+        color: var(--text);
+        font-family: inherit;
+      }
+      .login-card input:focus {
+        border-color: #8ccdb8;
+        box-shadow: 0 0 0 3px rgba(32, 201, 151, 0.15);
+      }
+      button.primary {
+        border: 0;
+        border-radius: 10px;
+        padding: 9px 12px;
+        cursor: pointer;
+        font-weight: 700;
+        font-family: inherit;
+        font-size: 15px;
+        background: var(--primary);
+        color: #fff;
+        margin-top: 6px;
+      }
+      button.primary:hover {
+        background: var(--primary-strong);
+      }
+      button.primary:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      .login-error {
+        color: var(--danger);
+        margin: 4px 0 0;
+        font-size: 13px;
+        display: none;
+      }
+      .login-error.show {
+        display: block;
+      }
+      button.secondary {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 9px 12px;
+        cursor: pointer;
+        font-weight: 700;
+        font-family: inherit;
+        font-size: 15px;
+        background: #fff;
+        color: var(--text);
+      }
+      button.secondary:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      .consent {
+        background: var(--accent-soft);
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-size: 13.5px;
+        line-height: 1.45;
+      }
+      .consent p {
+        margin: 0 0 6px;
+      }
+      .consent p:last-child {
+        margin-bottom: 0;
+      }
+      .consent ul {
+        margin: 0 0 8px;
+        padding-left: 18px;
+      }
+      /* ── responsive ── */
+      @media (max-width: 1023px) {
+        .login-shell {
+          grid-template-columns: 1fr;
+        }
+        .login-aside h1 {
+          font-size: 28px;
+        }
+      }
+      @media (max-width: 767px) {
+        .login-main {
+          padding: 14px;
+        }
+        .login-aside,
+        .login-card {
+          padding: 22px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="login-main">
+      <section class="login-shell">
+        <!-- Left aside -->
+        <aside class="login-aside">
+          <img
+            class="login-logo"
+            src="https://app.caliape.com/caliape-logo.png"
+            alt="Caliape"
+          />
+          <p class="login-kicker">Calíape</p>
+          <h1>Ingreso de profesionales</h1>
+          <p class="login-copy">
+            Una aplicación pide leer tus datos de Calíape. Revisá quién es y a qué
+            accede antes de autorizar.
+          </p>
+          <div class="connector-badge">
+            <span class="connector-dot"></span>
+            Pide acceso: <span data-client>una aplicación desconocida</span>
+          </div>
+        </aside>
+
+        <!-- Right form card -->
+        <form class="login-card" id="form" method="post" action="">
+          <!-- Hidden OAuth PKCE params -->
+          <input type="hidden" id="f_client_id" name="client_id" />
+          <input type="hidden" id="f_redirect_uri" name="redirect_uri" />
+          <input type="hidden" id="f_state" name="state" />
+          <input type="hidden" id="f_scope" name="scope" />
+          <input type="hidden" id="f_code_challenge" name="code_challenge" />
+          <input
+            type="hidden"
+            id="f_code_challenge_method"
+            name="code_challenge_method"
+          />
+          <input type="hidden" id="f_resource" name="resource" />
+
+          <h2>¿Autorizás a <span data-client>una aplicación desconocida</span>?</h2>
+
+          <div class="consent">
+            <p>Si autorizás, <strong data-client>una aplicación desconocida</strong> va a poder leer, con tu cuenta:</p>
+            <ul>
+              <li>tu lista de pacientes, con su contacto;</li>
+              <li>las notas, indicaciones y transcripciones de tus consultas.</li>
+            </ul>
+            <p>No puede modificar ni aprobar nada. El acceso sigue hasta que desconectes Calíape en esa aplicación.</p>
+            <p><strong>Si no empezaste vos esta conexión, cancelá.</strong></p>
+          </div>
+
+          <div class="login-error" id="err"></div>
+
+          <label for="email">Email</label>
+          <input
+            id="email"
+            type="email"
+            name="email"
+            required
+            autocomplete="email"
+            placeholder="doctor@ejemplo.com"
+          />
+
+          <label for="password">Contraseña</label>
+          <input
+            id="password"
+            type="password"
+            name="password"
+            required
+            autocomplete="current-password"
+            placeholder="••••••••"
+          />
+
+          <button class="primary" id="allow" type="submit" name="decision" value="allow">
+            Autorizar a <span data-client>una aplicación desconocida</span>
+          </button>
+          <button class="secondary" id="deny" type="submit" name="decision" value="deny" formnovalidate>
+            Cancelar
+          </button>
+        </form>
+      </section>
+    </main>
+    <script>
+      (function () {
+        var p = new URLSearchParams(window.location.search);
+
+        [
+          "client_id",
+          "redirect_uri",
+          "state",
+          "scope",
+          "code_challenge",
+          "code_challenge_method",
+          "resource",
+        ].forEach(function (k) {
+          var el = document.getElementById("f_" + k);
+          if (el) el.value = p.get(k) || "";
+        });
+
+        function showError(message) {
+          var el = document.getElementById("err");
+          el.textContent = message;
+          el.classList.add("show");
+        }
+        function block(message) {
+          showError(message);
+          document.getElementById("allow").disabled = true;
+          document.getElementById("deny").disabled = true;
+        }
+
+        // Quién pide acceso. El servidor valida el client_id y su redirect; acá solo se lo nombra.
+        function clientName(id) {
+          if (id === "caliape-claude") return "Claude";
+          if (id === "caliape-cli-smoke") return "la prueba interna de Calíape";
+          if (/^https:\/\/chatgpt\.com\/oauth\/.+\/client\.json$/.test(id)) return "ChatGPT";
+          return null;
+        }
+        var client = clientName(p.get("client_id") || "");
+        if (client) {
+          document.querySelectorAll("[data-client]").forEach(function (el) {
+            el.textContent = client;
+          });
+        }
+
+        // De la URL solo se toma un código: un link armado no puede mostrar su propio texto.
+        var messages = {
+          missing_fields: "Completá el email y la contraseña.",
+          bad_credentials: "Email o contraseña incorrectos.",
+          not_enabled: "Tu cuenta no está habilitada para esta prueba.",
+          consent_required: "Falta tu autorización: usá el botón de abajo.",
+          server_error: "Error interno. Intentá de nuevo.",
+        };
+        var err = p.get("error");
+        if (err) {
+          showError(Object.prototype.hasOwnProperty.call(messages, err) ? messages[err] : "No se pudo autorizar. Intentá de nuevo.");
+        }
+
+        // Cancelar no manda la contraseña.
+        document.getElementById("deny").addEventListener("click", function () {
+          document.getElementById("email").value = "";
+          document.getElementById("password").value = "";
+        });
+
+        // La página es la misma para staging y prod. Solo valen los dos servidores de Calíape:
+        // un link armado no puede llevarse la contraseña a otro lado.
+        var allowedIssuers = [
+          "https://buvnxrzkospcrlwqaowz.supabase.co/functions/v1/mcp-caliape-standard",
+          "https://cjwyjqklzrufnbtnzxfa.supabase.co/functions/v1/mcp-caliape-standard",
+        ];
+        var issuer = p.get("issuer") || "";
+        if (allowedIssuers.indexOf(issuer) === -1) {
+          block("Origen OAuth no válido.");
+          return;
+        }
+        if (!client) {
+          block("No conocemos la aplicación que pide acceso.");
+          return;
+        }
+        document.getElementById("form").action = issuer + "/oauth/authorize";
+      })();
+    </script>
+  </body>
+</html>
